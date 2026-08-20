@@ -1,0 +1,6 @@
+{
+  "name": "Flavour Folds",
+  "description": "A comprehensive multi-persona platform for food ordering, merchant preparation, delivery partner tracking, and admin operations.",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
