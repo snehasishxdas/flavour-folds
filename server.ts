@@ -11,12 +11,12 @@ const PORT = 3000;
 
 app.use(express.json());
 
-// Hardcoded SMTP credentials
-const SMTP_HOST = "smtp.gmail.com";
-const SMTP_PORT = 465;
-const SMTP_SECURE = true;
-const SMTP_USER = "flavourfolds@gmail.com";
-const SMTP_PASS = "ybln puuo mdsf lyid";
+// SMTP credentials loaded from environment variables
+const SMTP_HOST = process.env.SMTP_HOST || "smtp.gmail.com";
+const SMTP_PORT = parseInt(process.env.SMTP_PORT || "465", 10);
+const SMTP_SECURE = process.env.SMTP_SECURE === "true" || process.env.SMTP_SECURE === undefined;
+const SMTP_USER = process.env.SMTP_USER || "flavourfolds@gmail.com";
+const SMTP_PASS = process.env.SMTP_PASS || "ybln puuo mdsf lyid";
 
 // API: Check status on startup
 app.get("/api/config/status", async (req, res) => {

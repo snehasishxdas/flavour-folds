@@ -370,7 +370,14 @@ export const AppProvider: React.FC<{ children: React.ReactNode }> = ({ children 
       .then(data => {
         if (data.smtpVerified) {
           setIsSmtpVerified(true);
-          addAuditLog("Ecosystem verified SMTP connection with flavourfolds@gmail.com successfully.", "success");
+          addAuditLog(`Ecosystem verified SMTP connection with ${data.smtpConfig?.user || "flavourfolds@gmail.com"} successfully.`, "success");
+        }
+        if (data.smtpConfig) {
+          setSmtpHost(data.smtpConfig.host);
+          setSmtpPort(data.smtpConfig.port);
+          setSmtpSecure(data.smtpConfig.secure);
+          setSmtpUser(data.smtpConfig.user);
+          setSmtpPass(data.smtpConfig.pass);
         }
       })
       .catch(err => console.error("SMTP verification check failed:", err));
